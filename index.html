@@ -1135,41 +1135,14 @@
 <script>
   const PRODUCTS = [
     {
-      id: 18, isBuilder: true,
-      promoLabel: "Promo del recreo",
-      promoTag: "5 snacks + 1 juguete",
-      name: "Recreos Saludables y Divertidos",
-      desc: "Armá tu promo: elegí 5 snacks a elección y sumá un juguete. Ideal para la vianda del cole.",
-      builder: {
-        snackCount: 5,
-        snackIds: [3, 6, 5, 7, 14, 8, 4, 1, 2, 11, 17, 19],
-        toys: [{ id: "pintar", label: "Kit para pintar" }, { id: "tateti", label: "Ta-te-ti" }, { id: "cubo", label: "Cubo mágico" }]
-      },
-      sizes: { promo: { weight: "5 snacks + 1 juguete", price: 17000 } },
-      images: ["Promo%20recreo/promo-recreo.webp?v=3"]
-    },
-    {
-      id: 19, num: "NOVEDAD",
-      name: "Cereales Crocantes",
-      desc: "Bocaditos crocantes de mijo y cacao, endulzados con azúcar de coco. Perfectos con yogur, con leche o para picar solos.",
-      ingredients: "Mijo, cacao en polvo, azúcar de coco, aceite de coco, extracto de vainilla y polvo de hornear.",
-      sizes: { ind: { weight: "70 g", price: 3500 }, fam: { weight: "210 g", price: 9500 } },
+      id: 20, num: "NOVEDAD",
+      name: "Pizzetas",
+      desc: "¡Sin gluten! Mini pizzas caseras ya listas con su salsa de tomate. Sumales queso y lo que más te guste, unos minutos al horno ¡y a disfrutar! Ideales para la merienda, la vianda o una cena rápida.",
+      ingredients: "Harina de arroz, almidón de maíz, almidón de mandioca, levadura, sal marina, aceite de oliva, goma xántica y salsa de tomate.",
+      sizes: { unico: { weight: "6 unidades", price: 7000 } },
       images: [
-        "Mijo%20y%20cacao/1.bolsa.webp",
-        "Mijo%20y%20cacao/2.yogurt.webp",
-        "Mijo%20y%20cacao/3.plato.webp"
-      ]
-    },
-    {
-      id: 15, num: "¡Nueva receta!",
-      name: "Pan de Molde con Trigo Sarraceno",
-      desc: "Pan de Trigo Sarraceno sin gluten, 100% vegano, apto SIBO y disbiosis intestinal. Súper saludable, lleno de sabor y altamente nutritivo. El aliado perfecto para tus comidas diarias.",
-      ingredients: "Trigo sarraceno, harina de sorgo, harina de lino, harina de arroz, almidón de mandioca, almidón de maíz, levadura y sal marina.",
-      sizes: { unico: { weight: "Pan entero (Por encargo)", price: 9000 } },
-      images: [
-        "Pan%20Trigo%20Sarraceno/1.pan.png",
-        "Pan%20Trigo%20Sarraceno/2.Pan%20con%20trigo%20sarraceno%20sin%20gluten.png",
-        "Pan%20Trigo%20Sarraceno/3.%20desayuno.png"
+        "Pizzetas/1.bolsa.webp",
+        "Pizzetas/2.plato.webp"
       ]
     },
     {
@@ -1340,6 +1313,44 @@
         "Cookies/2.canasta.webp",
         "Cookies/3.bolsa.webp"
       ]
+    },
+    {
+      id: 15, num: "15",
+      name: "Pan de Molde con Trigo Sarraceno",
+      desc: "Pan de Trigo Sarraceno sin gluten, 100% vegano, apto SIBO y disbiosis intestinal. Súper saludable, lleno de sabor y altamente nutritivo. El aliado perfecto para tus comidas diarias.",
+      ingredients: "Trigo sarraceno, harina de sorgo, harina de lino, harina de arroz, almidón de mandioca, almidón de maíz, levadura y sal marina.",
+      sizes: { unico: { weight: "Pan entero (Por encargo)", price: 9000 } },
+      images: [
+        "Pan%20Trigo%20Sarraceno/1.pan.png",
+        "Pan%20Trigo%20Sarraceno/2.Pan%20con%20trigo%20sarraceno%20sin%20gluten.png",
+        "Pan%20Trigo%20Sarraceno/3.%20desayuno.png"
+      ]
+    },
+    {
+      id: 19, num: "16",
+      name: "Cereales Crocantes",
+      desc: "Bocaditos crocantes de mijo y cacao, endulzados con azúcar de coco. Perfectos con yogur, con leche o para picar solos.",
+      ingredients: "Mijo, cacao en polvo, azúcar de coco, aceite de coco, extracto de vainilla y polvo de hornear.",
+      sizes: { ind: { weight: "70 g", price: 3500 }, fam: { weight: "210 g", price: 9500 } },
+      images: [
+        "Mijo%20y%20cacao/1.bolsa.webp",
+        "Mijo%20y%20cacao/2.yogurt.webp",
+        "Mijo%20y%20cacao/3.plato.webp"
+      ]
+    },
+    {
+      id: 18, isBuilder: true,
+      promoLabel: "Promo del recreo",
+      promoTag: "5 snacks + 1 juguete",
+      name: "Recreos Saludables y Divertidos",
+      desc: "Armá tu promo: elegí 5 snacks a elección y sumá un juguete. Ideal para la vianda del cole.",
+      builder: {
+        snackCount: 5,
+        snackIds: [3, 6, 5, 7, 14, 8, 4, 1, 2, 11, 17, 19],
+        toys: [{ id: "pintar", label: "Kit para pintar" }, { id: "tateti", label: "Ta-te-ti" }, { id: "cubo", label: "Cubo mágico" }]
+      },
+      sizes: { promo: { weight: "5 snacks + 1 juguete", price: 17000 } },
+      images: ["Promo%20recreo/promo-recreo.webp?v=3"]
     },
     {
       id: 10, num: "PROMO", isPromo: true,
@@ -1583,7 +1594,7 @@
     const k = keyFor(id, size);
     cart.set(k, (cart.get(k) || 0) + 1);
     renderCart();
-    showToast(`🌱 ${SIZE_LABELS[size]} agregado al carrito`);
+    showToast(`🌱 ${SIZE_LABELS[size] || PRODUCTS.find((x) => x.id === id).name} agregado al carrito`);
   }
   function changeQty(key, delta) {
     const next = (cart.get(key) || 0) + delta;
@@ -1618,7 +1629,7 @@
         <div class="cart-item">
           <img src="${p.images[0]}" alt="${p.name}"/>
           <div>
-            <div class="name">${p.name} <span style="color:var(--qi-orange);font-size:12px;">· ${SIZE_LABELS[size]}</span></div>
+            <div class="name">${p.name}${SIZE_LABELS[size] ? ` <span style="color:var(--qi-orange);font-size:12px;">· ${SIZE_LABELS[size]}</span>` : ""}</div>
             <div class="meta">${s.weight} · ${fmt(s.price)} c/u</div>
             ${picks ? `<div class="meta pick-detail">🥨 ${picks.snacks.join(", ")}<br/>🧸 ${picks.toy}</div>` : ""}
             <div class="qty">
@@ -1668,7 +1679,7 @@
       const s = p.sizes[size];
       const sub = s.price * qty;
       total += sub;
-      msg += `• ${qty}x ${p.name} — ${SIZE_LABELS[size]} (${s.weight}) — ${fmt(sub)}%0A`;
+      msg += `• ${qty}x ${p.name}${SIZE_LABELS[size] ? ` — ${SIZE_LABELS[size]}` : ""} (${s.weight}) — ${fmt(sub)}%0A`;
       const picks = promoPicks.get(key);
       if (picks) msg += `   · Snacks: ${picks.snacks.join(", ")}%0A   · Juguete: ${picks.toy}%0A`;
     });
