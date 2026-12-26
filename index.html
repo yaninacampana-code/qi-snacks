@@ -599,6 +599,35 @@
     width: 70px; height: 70px; border-radius: 14px; object-fit: contain;
     background: var(--qi-bg-2); padding: 6px;
   }
+  .suggest {
+    margin-top: 18px; padding: 14px 14px 6px; border-radius: 18px;
+    background: var(--qi-green-soft);
+  }
+  .suggest-title {
+    font-family: 'Fraunces', serif; font-weight: 800; font-style: italic;
+    font-size: 16px; color: var(--qi-green-deep); margin-bottom: 4px;
+  }
+  .suggest-item {
+    display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center;
+    padding: 8px 0; border-bottom: 1px dashed rgba(31, 77, 46, 0.15);
+  }
+  .suggest-item:last-child { border-bottom: 0; }
+  .suggest-item img {
+    width: 48px; height: 48px; border-radius: 12px; object-fit: contain;
+    background: white; padding: 4px;
+  }
+  .suggest-item .name { font-weight: 700; font-size: 13px; color: var(--qi-green-deep); line-height: 1.2; }
+  .suggest-item .meta { font-size: 12px; color: var(--qi-muted); }
+  .suggest-new {
+    display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
+    background: var(--qi-green); color: white; font-size: 9.5px; font-weight: 800;
+    letter-spacing: 0.6px; vertical-align: 1px;
+  }
+  .suggest-add {
+    padding: 8px 14px; border-radius: 999px; background: var(--qi-orange); color: white;
+    font-family: inherit; font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  .suggest-add:hover { background: var(--qi-green-deep); }
   .cart-item .name { font-weight: 700; font-size: 14px; margin-bottom: 2px; color: var(--qi-green-deep); }
   .cart-item .meta { font-size: 12px; color: var(--qi-muted); }
   .qty {
@@ -1650,6 +1679,34 @@
   }
   function removeFromCart(key) { cart.delete(key); promoPicks.delete(key); renderCart(); }
 
+  // SUGERENCIAS: primero la novedad, después secciones que todavía no están en el carrito
+  function suggestHTML() {
+    const inCart = new Set([...cart.keys()].map((k) => parseKey(k).id));
+    const cartCats = new Set();
+    inCart.forEach((id) => (PRODUCTS.find((x) => x.id === id).cats || ["snacks"]).forEach((c) => cartCats.add(c)));
+    const isNew = (p) => (p.cats || []).includes("novedades");
+    const rank = (p) => isNew(p) ? 0 : (p.cats || ["snacks"]).some((c) => !cartCats.has(c)) ? 1 : 2;
+    const picks = PRODUCTS
+      .filter((p) => !p.isPromo && !p.isBuilder && Object.keys(p.sizes).length <= 2 && !inCart.has(p.id))
+      .map((p, i) => ({ p, r: rank(p), i }))
+      .sort((a, b) => a.r - b.r || a.i - b.i)
+      .slice(0, 3);
+    if (!picks.length) return "";
+    return '<div class="suggest"><div class="suggest-title">¿Sumás algo más?</div>' + picks.map(({ p }) => {
+      const size = Object.keys(p.sizes)[0];
+      const s = p.sizes[size];
+      return `
+        <div class="suggest-item">
+          <img src="${p.images[0]}" alt="${p.name}"/>
+          <div>
+            <div class="name">${p.name}${isNew(p) ? ' <span class="suggest-new">NOVEDAD</span>' : ""}</div>
+            <div class="meta">${s.weight} · ${fmt(s.price)}</div>
+          </div>
+          <button class="suggest-add" data-act="suggest" data-id="${p.id}" data-size="${size}" aria-label="Sumar ${p.name}">+ Sumar</button>
+        </div>`;
+    }).join("") + '</div>';
+  }
+
   function renderCart() {
     const totalQty = [...cart.values()].reduce((a, b) => a + b, 0);
     cartCountEl.textContent = totalQty;
@@ -1692,7 +1749,7 @@
         </div>
       `);
     });
-    cartItemsEl.innerHTML = lines.join("");
+    cartItemsEl.innerHTML = lines.join("") + suggestHTML();
     cartTotalEl.textContent = fmt(total);
     checkoutBtn.disabled = false;
   }
@@ -1704,6 +1761,7 @@
     if (btn.dataset.act === "plus") changeQty(key, +1);
     if (btn.dataset.act === "minus") changeQty(key, -1);
     if (btn.dataset.act === "remove") removeFromCart(key);
+    if (btn.dataset.act === "suggest") addToCart(+btn.dataset.id, btn.dataset.size);
   });
 
   document.getElementById("openCart").addEventListener("click", () => {
