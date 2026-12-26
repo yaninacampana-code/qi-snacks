@@ -242,6 +242,31 @@
     border-bottom: 4px solid var(--qi-orange); padding-bottom: 2px;
   }
 
+  /* TABS DE SECCIONES */
+  .cat-tabs {
+    display: flex; justify-content: center; gap: 6px;
+    width: fit-content; max-width: calc(100% - 36px);
+    margin: 0 auto 34px; padding: 6px;
+    background: var(--qi-green-soft); border-radius: 999px;
+  }
+  .cat-tabs button {
+    padding: 13px 30px; border-radius: 999px;
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: 0.3px;
+    color: var(--qi-green-deep); background: transparent; border: 0;
+    cursor: pointer; transition: all .2s ease; white-space: nowrap;
+  }
+  .cat-tabs button.active {
+    background: var(--qi-orange); color: white;
+    box-shadow: 0 4px 12px rgba(243, 112, 39, 0.35);
+  }
+  .cat-tabs button:hover:not(.active) { color: var(--qi-orange); }
+  .cat-tabs button:focus-visible { outline: 3px solid var(--qi-green); outline-offset: 2px; }
+  .card.cat-hidden { display: none; }
+  @media (max-width: 560px) {
+    .cat-tabs { width: auto; margin: 0 18px 22px; max-width: none; gap: 4px; padding: 5px; }
+    .cat-tabs button { flex: 1 1 0; padding: 13px 4px; font-size: 13px; white-space: normal; line-height: 1.15; }
+  }
+
   /* PRODUCTS */
   .products {
     max-width: 1200px; margin: 0 auto; padding: 0 24px 60px;
@@ -995,8 +1020,14 @@
 </section>
 
 <div class="section-title" id="productos">
-  <div class="eyebrow">Nuestros snacks</div>
+  <div class="eyebrow">Nuestros productos</div>
   <h2>Hechos de manera artesanal<br/>con <em>ingredientes reales</em></h2>
+</div>
+
+<div class="cat-tabs" id="catTabs" role="tablist" aria-label="Secciones de productos">
+  <button type="button" role="tab" data-cat="snacks" class="active" aria-selected="true">Snacks</button>
+  <button type="button" role="tab" data-cat="novedades" aria-selected="false">Novedades</button>
+  <button type="button" role="tab" data-cat="otros" aria-selected="false">Otros productos</button>
 </div>
 
 <section class="products" id="grid"></section>
@@ -1135,7 +1166,7 @@
 <script>
   const PRODUCTS = [
     {
-      id: 20, num: "NOVEDAD",
+      id: 20, num: "NOVEDAD", cats: ["novedades", "otros"],
       name: "Pizzetas",
       desc: "¡Sin gluten! Pizzetas caseras ya listas con su salsa de tomate. Sumales queso y lo que más te guste, unos minutos al horno ¡y a disfrutar! Ideales para la merienda, la vianda o una cena rápida.",
       ingredients: "Almidón de mandioca, harina de garbanzo, harina de arroz, levadura, sal marina, aceite de oliva, goma xántica y salsa de tomate.",
@@ -1266,7 +1297,7 @@
       ]
     },
     {
-      id: 12, num: "11",
+      id: 12, num: "11", cats: ["otros"],
       name: "Mermeladas Artesanales",
       desc: "¡Ahora las podés combinar como quieras! Pedí tu mermelada favorita de Lo Artesanal y combinala con el snack que más te guste. <i>Disponibilidad sujeta a frutas de estación.</i>",
       ingredients: "Fruta, sin azúcar añadida.",
@@ -1282,7 +1313,7 @@
       images: ["Promo%20mundialera/ChatGPT%20Image%20Jul%2010%2C%202026%2C%2002_00_41%20PM.png"]
     },
     {
-      id: 13, num: "12",
+      id: 13, num: "12", cats: ["otros"],
       name: "Conservas de Lo Artesanal",
       desc: "Conservas artesanales ideales para acompañar tus picadas y snacks favoritos.",
       ingredients: "Verduras seleccionadas y condimentos naturales.",
@@ -1295,7 +1326,7 @@
       images: ["Conservas.png"]
     },
     {
-      id: 16, num: "13",
+      id: 16, num: "13", cats: ["otros"],
       name: "Azúcar de Coco",
       desc: "Endulza tu café, mate, budines. ¡Todo lo que quieras! Es rica y saludable. Apto diabéticos.",
       ingredients: "100% azúcar de coco.",
@@ -1315,7 +1346,7 @@
       ]
     },
     {
-      id: 15, num: "15",
+      id: 15, num: "15", cats: ["otros"],
       name: "Pan de Molde con Trigo Sarraceno",
       desc: "Pan de Trigo Sarraceno sin gluten, 100% vegano, apto SIBO y disbiosis intestinal. Súper saludable, lleno de sabor y altamente nutritivo. El aliado perfecto para tus comidas diarias.",
       ingredients: "Trigo sarraceno, harina de sorgo, harina de lino, harina de arroz, almidón de mandioca, almidón de maíz, levadura y sal marina.",
@@ -1447,6 +1478,7 @@
         </div>
       </div>
     `;
+    card.dataset.cats = (p.cats || ["snacks"]).join(" ");
     grid.appendChild(card);
 
     const gallery = card.querySelector(".gallery");
@@ -1561,6 +1593,21 @@
       }, 1400);
     });
   });
+
+  // SECCIONES: cada producto va en p.cats (por defecto "snacks"); puede estar en más de una
+  const catTabs = document.querySelectorAll("#catTabs button");
+  function showCat(cat) {
+    catTabs.forEach((b) => {
+      const on = b.dataset.cat === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on);
+    });
+    grid.querySelectorAll(".card").forEach((c) => {
+      c.classList.toggle("cat-hidden", !c.dataset.cats.split(" ").includes(cat));
+    });
+  }
+  catTabs.forEach((b) => b.addEventListener("click", () => showCat(b.dataset.cat)));
+  showCat("snacks");
 
   // CART (key = "id-size", value = qty)
   const cart = new Map();
